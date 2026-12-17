@@ -94,4 +94,31 @@ theorem honeycomb_array_conjecture :
     (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).ncard = 12 := by
   sorry
 
+/-- Every honeycomb array has radius at most $41$, so it has at most $83$ dots.
+Before this result, the best published bound was $r \le 643$: Blackburn, Etzion, Martin and
+Paterson, [Two-dimensional patterns with distinct differences](https://arxiv.org/abs/0811.3832),
+Corollary 12, as quoted in Section 4 of the reference above. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-17-000000"]
+theorem honeycomb_array_conjecture.variants.radius_le_41 {r : ℕ} {A : Finset (Fin 3 → ℤ)}
+    (h : IsHoneycomb r A) : r ≤ 41 := by
+  sorry
+
+/-- There are only finitely many honeycomb arrays up to symmetry. This follows from the bound
+$r \le 643$ quoted in the reference above, and also from
+`honeycomb_array_conjecture.variants.radius_le_41`. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-17-000000"]
+theorem honeycomb_array_conjecture.variants.finite :
+    (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).Finite := by
+  sorry
+
+/-- The twelve arrays of Figures 7 to 11 lie in twelve distinct orbits, so there are at least
+twelve honeycomb arrays up to symmetry. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-17-000000"]
+theorem honeycomb_array_conjecture.variants.twelve_le :
+    12 ≤ (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).ncard := by
+  sorry
+
 end Arxiv.«0911.2384»
